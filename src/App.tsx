@@ -15,7 +15,7 @@ import Certifications from "./sections/Certifications";
 import Readiness from "./sections/Readiness";
 import Contribute from "./sections/Contribute";
 import Contact from "./sections/Contact";
-import { projects } from "./content/projects";
+import { projectAliases, projects } from "./content/projects";
 import { useRevealOnScroll } from "./hooks";
 
 /* Project case studies are deep-linkable: ?project=fluidiq */
@@ -48,7 +48,8 @@ export default function App() {
     setSlug(null);
   }, []);
 
-  const project = projects.find((p) => p.slug === slug) ?? null;
+  const resolved = slug ? projectAliases[slug] ?? slug : null;
+  const project = projects.find((p) => p.slug === resolved) ?? null;
 
   return (
     <>

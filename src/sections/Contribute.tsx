@@ -1,12 +1,12 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { contributionRoles, contributions } from "../content/skills";
+import { contributionRoles, contributions, softSkills } from "../content/skills";
 import { SectionHeader } from "../components/ui";
 
 const summary = [
   "A strong scientific foundation",
-  "Understands technical information",
-  "Developing relevant digital capabilities",
-  "Shows initiative through practical projects",
+  "Practical data and digital skills, shown in live apps",
+  "Confident presenter and clear communicator",
+  "A team player who learns fast",
 ];
 
 export default function Contribute() {
@@ -22,7 +22,7 @@ export default function Contribute() {
               How I can <em className="text-violet-800">contribute</em>
             </>
           }
-          intro="Realistic contributions for internships, graduate trainee programmes and assistant roles. I will learn from experienced colleagues while adding value from day one."
+          intro="Practical ways I can add value to a team from day one, while continuing to learn from the people around me."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
@@ -46,6 +46,16 @@ export default function Contribute() {
           </ol>
 
           <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+            <div className="reveal rounded-3xl border border-line p-7">
+              <p className="eyebrow text-[0.62rem] text-teal-700">How I work with people</p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Soft skills">
+                {softSkills.map((s) => (
+                  <li key={s} className="rounded-full bg-lavender-100/70 px-3 py-1.5 text-[0.8rem] font-medium text-violet-900 ring-1 ring-violet-800/10">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="reveal rounded-3xl bg-paper p-7">
               <p className="eyebrow text-[0.62rem] text-teal-700">Areas where I can support</p>
               <ul className="mt-5 space-y-3">
@@ -61,7 +71,7 @@ export default function Contribute() {
               <div className="relative">
                 <p className="eyebrow text-[0.62rem] text-teal-300">In short</p>
                 <p className="mt-4 font-display text-2xl leading-snug">
-                  An early-career professional with a clear direction and the potential to grow inside an industrial organisation.
+                  A chemist who understands data, communicates clearly and works well with people, ready to add value and keep growing.
                 </p>
                 <ul className="mt-6 space-y-2.5">
                   {summary.map((s) => (

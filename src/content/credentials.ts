@@ -20,68 +20,48 @@ export const achievements = [
 ];
 
 /* ----------------------------------------------------------------------------
-   ENERGY & INDUSTRY READINESS
-   These are TRAINING AREAS, not certificates already earned.
-   When you start a course, change status to "In Progress" and add the issuer.
-   When you finish, change it to "Completed" and add date, credential ID,
-   verification link and certificate file. Nothing is shown that you don't add.
+   NEXT CERTIFICATIONS (shown in "Energy & industry readiness")
+   Three free, short certifications chosen to fit energy and industrial roles.
+   These are PLANNED, not earned. When you start one, change status to
+   "In Progress". When you finish, change it to "Completed" and add `date`,
+   `credentialId`, `verifyUrl` (badge or certificate link) and `file`.
    -------------------------------------------------------------------------- */
 
-export interface ReadinessGroup {
-  title: string;
-  icon: "flame" | "shield" | "gauge" | "cpu";
-  items: Credential[];
-  /** Existing work that already relates to this area (honest, not a credential). */
-  related?: string;
+export interface NextCertification extends Credential {
+  area: string;
+  icon: "flame" | "shield" | "cpu";
+  /** Why this certification matters for the roles I'm aiming at. */
+  why: string;
+  /** Course page, for your own reference. Not shown on the site. */
+  courseUrl: string;
 }
 
-const planned = (title: string): Credential => ({ title, status: "Planned" });
-
-export const readiness: ReadinessGroup[] = [
+export const nextCertifications: NextCertification[] = [
   {
-    title: "Oil, Gas & Energy Operations",
+    title: "Oil & Gas Industry Operations and Markets",
+    issuer: "Duke University (Coursera)",
+    area: "Oil, gas & energy",
     icon: "flame",
-    items: [
-      planned("Oil and Gas Industry Fundamentals"),
-      planned("Upstream, Midstream and Downstream Operations"),
-      planned("Petroleum Production Fundamentals"),
-      planned("Drilling and Well Operations Fundamentals"),
-    ],
-    related: "Related work: FluidIQ models drilling fluid and produced-water testing workflows.",
+    why: "How oil and gas is found, produced, refined and traded. It gives industry context to FluidIQ and TurbineIQ.",
+    courseUrl: "https://www.coursera.org/learn/oilandgas",
+    status: "Planned",
   },
   {
-    title: "Health, Safety & Environment",
+    title: "Risk Management",
+    issuer: "The Open University (OpenLearn), with Rolls-Royce",
+    area: "Health, safety & risk",
     icon: "shield",
-    items: [
-      planned("HSE Fundamentals"),
-      planned("Industrial Safety"),
-      planned("Process Safety Management"),
-      planned("Environmental Management in Oil and Gas"),
-      planned("Risk Assessment"),
-    ],
-    related: "Related work: published environmental research on heavy metals and pesticide residues.",
+    why: "How industries identify, assess and control risk, with lessons from major accidents such as Piper Alpha.",
+    courseUrl: "https://www.open.edu/openlearn/money-business/risk-management",
+    status: "Planned",
   },
   {
-    title: "Industrial Technical Skills",
-    icon: "gauge",
-    items: [
-      planned("Process Instrumentation and Control"),
-      planned("Equipment and Maintenance Fundamentals"),
-      planned("Quality Assurance and Quality Control"),
-      planned("Industrial Standards and Technical Documentation"),
-    ],
-    related: "Related work: teaching instrumentation; LogIntel models equipment maintenance records.",
-  },
-  {
-    title: "Digitalisation & Energy Technology",
+    title: "Data Analytics Essentials",
+    issuer: "Cisco Networking Academy",
+    area: "Data & digital",
     icon: "cpu",
-    items: [
-      planned("Industrial Data Analytics"),
-      planned("Digital Transformation in Energy"),
-      planned("Industrial Automation"),
-      planned("SCADA Fundamentals"),
-      planned("AI and Machine Learning Applications in Energy"),
-    ],
-    related: "Related work: gas turbine emissions analysis of 36,726 sensor records.",
+    why: "A recognised badge for the data analysis, SQL and visualisation skills I already use in my projects.",
+    courseUrl: "https://www.netacad.com/courses/data-analytics-essentials",
+    status: "Planned",
   },
 ];

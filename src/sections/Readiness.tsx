@@ -1,9 +1,9 @@
-import { Cpu, Flame, Gauge, ShieldCheck } from "lucide-react";
-import { readiness } from "../content/credentials";
+import { Cpu, Flame, ShieldCheck } from "lucide-react";
+import { nextCertifications } from "../content/credentials";
 import { SectionHeader } from "../components/ui";
 import { CredentialLinks, StatusBadge } from "../components/CredentialRow";
 
-const icons = { flame: Flame, shield: ShieldCheck, gauge: Gauge, cpu: Cpu };
+const icons = { flame: Flame, shield: ShieldCheck, cpu: Cpu };
 
 export default function Readiness() {
   return (
@@ -23,12 +23,12 @@ export default function Readiness() {
                 Energy & industry <em className="text-lavender-300">readiness</em>
               </>
             }
-            intro="Complementing my scientific foundation with industry-specific knowledge and technical development relevant to energy and industrial operations."
+            intro="Three focused certifications I am taking next, chosen to connect my chemistry and data work to energy and industrial operations."
             dark
           />
           <div className="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-5 lg:max-w-xs">
             <p className="text-sm leading-relaxed text-white/70">
-              These are <strong className="text-white">training areas I am pursuing</strong>, not certificates already earned. Each label is updated only when it changes.
+              These are <strong className="text-white">planned</strong>, not certificates already earned. Each label changes only when I start or finish the course.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <StatusBadge status="Completed" dark />
@@ -38,34 +38,26 @@ export default function Readiness() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {readiness.map((g, gi) => {
-            const Icon = icons[g.icon];
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          {nextCertifications.map((c, i) => {
+            const Icon = icons[c.icon];
             return (
-              <article key={g.title} className="reveal card-dark flex flex-col p-7" style={{ ["--d" as string]: `${gi * 70}ms` }}>
-                <div className="flex items-center gap-4">
+              <article key={c.title} className="reveal card-dark flex flex-col p-7" style={{ ["--d" as string]: `${i * 70}ms` }}>
+                <div className="flex items-start justify-between gap-4">
                   <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-teal-500/25 to-violet-700/30 text-teal-300 ring-1 ring-white/10">
                     <Icon className="size-5" strokeWidth={1.7} />
                   </span>
-                  <h3 className="text-xl font-medium text-white">{g.title}</h3>
+                  <StatusBadge status={c.status} dark />
                 </div>
-                <ul className="mt-6 divide-y divide-white/[0.07]">
-                  {g.items.map((c) => (
-                    <li key={c.title} className="py-3">
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="text-[0.92rem] text-white/85">{c.title}</span>
-                        <StatusBadge status={c.status} dark />
-                      </div>
-                      {(c.issuer || c.date || c.credentialId) && (
-                        <p className="mt-1 font-mono text-[0.68rem] text-white/45">
-                          {[c.issuer, c.date, c.credentialId && `ID ${c.credentialId}`].filter(Boolean).join(" · ")}
-                        </p>
-                      )}
-                      <CredentialLinks c={c} dark />
-                    </li>
-                  ))}
-                </ul>
-                {g.related && <p className="mt-auto pt-5 text-[0.78rem] italic leading-relaxed text-lavender-200/80">{g.related}</p>}
+                <p className="mt-6 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-teal-300">{c.area}</p>
+                <h3 className="mt-2 text-xl font-medium text-white">{c.title}</h3>
+                <p className="mt-1 text-[0.85rem] text-lavender-200">
+                  {[c.issuer, c.date, c.credentialId && `ID ${c.credentialId}`].filter(Boolean).join(" · ")}
+                </p>
+                <p className="mt-5 text-[0.9rem] leading-relaxed text-white/65">{c.why}</p>
+                <div className="mt-auto">
+                  <CredentialLinks c={c} dark />
+                </div>
               </article>
             );
           })}

@@ -26,7 +26,7 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
               Featured projects. <em className="text-lavender-300">The work, not just the tools.</em>
             </>
           }
-          intro="Each project follows the same thread: a real problem, a deliberate approach, a working solution and evidence you can check."
+          intro="Each project follows the same thread: a real problem, a simple plan, a working solution and evidence you can check. Every app is live, so you can try it yourself."
           dark
         />
 
@@ -61,7 +61,7 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
         <FeaturedProject project={featured} onOpen={onOpen} />
 
         {/* Grid */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((p, i) => (
             <ProjectCard key={p.slug} project={p} onOpen={onOpen} delay={i * 60} />
           ))}
@@ -140,9 +140,9 @@ function FeaturedProject({ project: p, onOpen }: { project: Project; onOpen: (s:
 
           <ol className="mt-6 space-y-4 border-l border-white/10 pl-5">
             {[
-              ["Problem", p.problem],
-              ["Approach", p.approach[0]],
-              ["Solution", p.summary],
+              ["Problem", p.simple.problem],
+              ["Approach", p.simple.approach],
+              ["Solution", p.simple.solution],
             ].map(([k, v]) => (
               <li key={k} className="relative">
                 <span aria-hidden className="absolute -left-[25px] top-1.5 size-2 rounded-full bg-teal-400 ring-4 ring-navy-900" />
@@ -175,7 +175,7 @@ function FeaturedProject({ project: p, onOpen }: { project: Project; onOpen: (s:
 function ProjectCard({ project: p, onOpen, delay }: { project: Project; onOpen: (s: string) => void; delay: number }) {
   return (
     <article
-      className="reveal group flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
+      className="reveal group flex flex-col overflow-hidden rounded-[24px] border md:max-lg:last:odd:col-span-2 border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
       style={{ ["--d" as string]: `${delay}ms` }}
     >
       <div className="p-2.5 pb-0">
@@ -187,9 +187,20 @@ function ProjectCard({ project: p, onOpen, delay }: { project: Project; onOpen: 
         <StatusPill tone={p.status.tone} label={p.status.label} />
         <h3 className="mt-4 text-2xl font-medium text-white">{p.title}</h3>
         <p className="text-sm text-lavender-200">{p.subtitle}</p>
-        <p className="mt-4 text-[0.92rem] leading-relaxed text-white/70">{p.summary}</p>
+        <dl className="mt-5 space-y-3">
+          {[
+            ["Problem", p.simple.problem],
+            ["Approach", p.simple.approach],
+            ["Solution", p.simple.solution],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-teal-300">{k}</dt>
+              <dd className="mt-1 text-[0.88rem] leading-relaxed text-white/70">{v}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <dl className="mt-5 flex flex-wrap gap-2">
+        <dl className="mt-6 flex flex-wrap gap-2">
           {p.evidence
             .filter((m) => m.value !== "Live")
             .slice(0, 3)

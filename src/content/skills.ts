@@ -31,8 +31,8 @@ export const strengths = [
   },
   {
     title: "Communication & Collaboration",
-    text: "Teaching, presentations, administrative coordination and explaining technical information clearly.",
-    tags: ["Teaching", "Orator", "Coordination"],
+    text: "Teaching, public speaking, presentations and slides, teamwork, and explaining technical information clearly.",
+    tags: ["Presentations", "Public speaking", "Teamwork"],
   },
 ];
 
@@ -61,7 +61,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Exploratory Data Analysis", level: "applied" },
       { name: "Data Visualisation", level: "applied" },
       { name: "SPSS", level: "applied" },
-      { name: "SQL", level: "developing" },
+      { name: "SQL (SQLite)", level: "applied" },
+      { name: "PostgreSQL", level: "developing" },
     ],
   },
   {
@@ -79,10 +80,10 @@ export const skillGroups: SkillGroup[] = [
     title: "Artificial Intelligence",
     icon: "brain",
     skills: [
-      { name: "Machine Learning Fundamentals", level: "developing" },
-      { name: "Model Evaluation", level: "developing" },
+      { name: "Regression Models (scikit-learn)", level: "applied" },
+      { name: "Honest Model Evaluation", level: "applied" },
       { name: "AI Application Development", level: "developing" },
-      { name: "OCR & Document Processing", level: "developing" },
+      { name: "OCR & Document Processing", level: "applied" },
     ],
   },
 ];
@@ -96,12 +97,12 @@ export const contributions = [
   {
     title: "Data Organisation & Reporting",
     text: "My developing Python, SQL and analytics skills can support data cleaning, record organisation, basic analysis and clear reporting.",
-    evidence: "36,726-record emissions analysis",
+    evidence: "TurbineIQ: 36,726 sensor records, 2 prediction models",
   },
   {
     title: "Operational Documentation",
-    text: "My interest in digitalisation and document processing can help improve how technical and operational records are organised and retrieved.",
-    evidence: "LogIntel shift-log digitisation",
+    text: "My work on digitalisation and document processing can help turn paper technical records into organised, searchable information.",
+    evidence: "LogIntel: paper records to searchable digital records",
   },
   {
     title: "Research & Problem-Solving",
@@ -109,10 +110,30 @@ export const contributions = [
     evidence: "2 journal articles · 3 conference presentations",
   },
   {
-    title: "Communication & Collaboration",
-    text: "Teaching and administrative work have strengthened my ability to explain technical information, coordinate activities and work with different people.",
-    evidence: "Assistant Lecturer · Institutional Orator",
+    title: "Presentations & Communication",
+    text: "I prepare clear slides and presentations, speak confidently to large audiences, and explain technical ideas in simple words. I write clearly too, from reports to everyday emails.",
+    evidence: "Best Poster Presenter (LASU 2025) · Institutional Orator · conference talks",
   },
+  {
+    title: "Teamwork & Collaboration",
+    text: "I am a team player. I work well with colleagues, students and committees, share what I know, listen, and stay calm and reliable when deadlines are close.",
+    evidence: "Committee on Data Analysis · teaching teams · research collaborations",
+  },
+];
+
+/* People skills, shown as chips in "How I can contribute". */
+export const softSkills = [
+  "Presentations & slide decks",
+  "Public speaking",
+  "Team player",
+  "Clear written communication",
+  "Explaining technical ideas simply",
+  "Teaching & mentoring",
+  "Organised & reliable",
+  "Quick learner",
+  "Adaptable",
+  "PowerPoint & Google Slides",
+  "Microsoft Teams & virtual meetings",
 ];
 
 export const contributionRoles = [

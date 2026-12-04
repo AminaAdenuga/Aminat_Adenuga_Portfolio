@@ -39,6 +39,8 @@ export interface Project {
   /** "live" = deployed, "dev" = in development, "done" = completed analysis/work */
   status: { label: string; tone: "live" | "dev" | "done" };
   featured?: boolean;
+  /** The short, plain-English version shown on cards and at the top of each case study. */
+  simple: { problem: string; approach: string; solution: string };
   summary: string;
   problem: string;
   whyItMatters: string;

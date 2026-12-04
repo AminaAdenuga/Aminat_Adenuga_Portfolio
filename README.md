@@ -41,15 +41,16 @@ Everything is in `src/content/`:
 | File | Contains |
 |---|---|
 | `profile.ts` | Name, headline, intro, highlights, biography (who/why), contact details, social links, media paths |
-| `projects.ts` | The five projects, their evidence metrics, portfolio-wide statistics and the problem-solving method |
+| `projects.ts` | The four projects, their plain-English summaries (`simple`), evidence metrics, portfolio-wide statistics and the problem-solving method |
 | `career.ts` | Experience & leadership timeline, education |
 | `research.ts` | Publications, conference papers and ongoing research (add `link` when a DOI or URL exists) |
-| `credentials.ts` | Certifications, achievements and the Energy & Industry Readiness tracker |
+| `credentials.ts` | Certifications, achievements and the three next certifications (Energy & Industry Readiness) |
 | `skills.ts` | What I Bring, skill groups and levels, How I Can Contribute |
 
 ### Energy & Industry Readiness
-Every item starts as **Planned**. When you enrol, change it to `"In Progress"` and add the `issuer`.
-When you finish, change it to `"Completed"` and add `date`, `credentialId`, `verifyUrl` and `file`.
+`nextCertifications` in `credentials.ts` lists three free certifications, all **Planned**.
+When you enrol, change one to `"In Progress"`. When you finish, change it to `"Completed"` and add `date`, `credentialId`, `verifyUrl` and `file`.
+Once it is complete you can also copy it into the `certifications` list above it.
 
 ### Accuracy rule
 Every metric in `projects.ts` comes from the project's own README, notebook or pytest records (as of 4 Dec 2026).
@@ -58,7 +59,8 @@ Mark demonstration-data numbers with `synthetic: true`.
 
 ## Project case studies
 Each project opens a detailed case study: Problem → Approach → What I built → Evidence.
-Each one has a shareable link, e.g. `/?project=fluidiq`, `/?project=gas-turbine`.
+Each one has a shareable link, e.g. `/?project=fluidiq`, `/?project=turbineiq`, `/?project=logintel`, `/?project=chemwise`.
+To add a project, copy one block in `projects.ts`, give it a new `slug`, and put its screenshots in `public/media/projects/<slug>/`.
 
 ## Deploying (when you are ready)
 `npm run build` creates a static `dist/` folder. You can host it free on Netlify, Vercel, Cloudflare Pages or GitHub Pages.

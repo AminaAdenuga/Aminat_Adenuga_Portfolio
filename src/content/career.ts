@@ -42,17 +42,6 @@ export const experience: Role[] = [
     points: ["Serve on the institute's Committee on Data Analysis and contribute to its data-related work."],
     skills: ["Data handling", "Collaboration"],
   },
-  {
-    title: "Secretary to the Dean of Student Affairs",
-    organisation: "Ogun State Institute of Technology (OGITECH)",
-    /* Add the dates of this role here, e.g. "2024 – Present". */
-    period: "",
-    points: [
-      "Provide secretarial and administrative support to the Office of the Dean of Student Affairs.",
-      "Handle official correspondence, records and the coordination of office activities.",
-    ],
-    skills: ["Coordination", "Professional correspondence"],
-  },
 ];
 
 export const transferable = [
@@ -60,8 +49,8 @@ export const transferable = [
   "Documentation",
   "Research",
   "Data handling",
-  "Coordination",
-  "Professional correspondence",
+  "Public speaking",
+  "Teamwork",
 ];
 
 export interface Qualification {

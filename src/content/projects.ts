@@ -3,8 +3,11 @@ import type { Metric, Project } from "./types";
 /* ============================================================================
    FEATURED PROJECTS
    Every number below was taken from the project's own README, notebook or
-   test-suite records. If something changes, update it here. Never add a
-   metric you cannot show evidence for.
+   test-suite records (checked 4 Dec 2026). If something changes, update it
+   here. Never add a metric you cannot show evidence for.
+
+   `simple` is the plain-English version shown on the cards and at the top of
+   each case study. Keep it short enough for anyone to understand.
    Screenshots: /public/media/projects/<slug>/...
    ========================================================================== */
 
@@ -13,8 +16,16 @@ export const projects: Project[] = [
     slug: "fluidiq",
     title: "FluidIQ",
     subtitle: "Industrial Fluid Properties & Quality Monitoring System",
-    status: { label: "In development · working prototype", tone: "dev" },
+    status: { label: "Live demo · working prototype", tone: "live" },
     featured: true,
+    simple: {
+      problem:
+        "Labs test liquids like drilling mud, cooling water and wastewater. The results are often written on paper or copied between spreadsheets, so numbers get typed wrong and nobody can tell who changed what.",
+      approach:
+        "I followed one test result on its whole journey, from the moment a sample arrives to the final report, and wrote down every place a mistake could sneak in.",
+      solution:
+        "An app that keeps every result safe, spots numbers that look wrong and explains why, and remembers every change. Then it makes a tidy report with one click.",
+    },
     summary:
       "A Python prototype that takes fluid-test results from sample registration through validation, analyst review and analysis to a technical report, with a full audit trail.",
     problem:
@@ -36,6 +47,7 @@ export const projects: Project[] = [
       "Analysis views: trends, distributions, comparisons and correlations (shown only when n ≥ 10)",
       "A multi-sample PDF technical report with a limitations section, plus CSV exports",
       "An append-only audit trail enforced by SQLite triggers",
+      "A public demo on Streamlit Community Cloud, seeded with synthetic data",
     ],
     contribution:
       "I defined the problem, the workflow and the validation rules from a laboratory perspective, and developed the application, database design, reporting and automated test suite.",
@@ -51,13 +63,13 @@ export const projects: Project[] = [
       { label: "Core workflow, database and audit trail", state: "done" },
       { label: "Validation engine and review workflow", state: "done" },
       { label: "Analysis views and PDF/CSV reporting", state: "done" },
-      { label: "Public demonstration deployment", state: "current" },
+      { label: "Public demonstration deployment", state: "done" },
       { label: "User roles, sign-off and QC sample tracking", state: "next" },
     ],
     limitations: [
       "A portfolio prototype. It is not a certified LIMS and is not deployed in any industrial facility.",
       "Demonstration data is synthetic. Comparing a value with a configured range does not show regulatory compliance.",
-      "Single-user and local (SQLite). No authentication or electronic signatures yet.",
+      "Single-user and local (SQLite). The online demo resets when it restarts, and there is no authentication or electronic signature yet.",
     ],
     dataNote: "All screenshots use the bundled SYNTHETIC DEMONSTRATION DATA, not real industrial or laboratory results.",
     screenshots: [
@@ -68,116 +80,161 @@ export const projects: Project[] = [
       { src: "/media/projects/fluidiq/05_limits.webp", alt: "FluidIQ reference limits", caption: "Reference limits with source, specification and effective date" },
       { src: "/media/projects/fluidiq/06_pdf_report.webp", alt: "FluidIQ generated PDF report", caption: "Generated PDF technical report (page 1)" },
     ],
-    links: [{ label: "Source code", href: "https://github.com/AminaAdenuga/FluidIQ", kind: "source" }],
+    links: [
+      { label: "Open live app", href: "https://fluid-iq.streamlit.app/", kind: "live" },
+      { label: "Source code", href: "https://github.com/AminaAdenuga/FluidIQ", kind: "source" },
+    ],
+  },
+
+  {
+    slug: "turbineiq",
+    title: "TurbineIQ",
+    subtitle: "Gas turbine emissions analysis and prediction",
+    status: { label: "Live", tone: "live" },
+    simple: {
+      problem:
+        "Power plants burn gas in big machines called turbines to make electricity. Burning also makes harmful gases (NOx and CO). A special meter measures them, but meters can drift or break.",
+      approach:
+        "I studied five years of real turbine readings to learn what makes those gases go up and down. Then I trained computer models on the past and tested them on a year they had never seen, just like real life.",
+      solution:
+        "A web app where you type in how the turbine is running and it estimates the NOx and CO. It also marks unusual hours and tells you honestly how accurate its guesses are.",
+    },
+    summary:
+      "A live Streamlit app built on five years of real gas turbine sensor data. It estimates NOx and CO emissions from operating conditions, flags unusual hours and reports honestly how accurate its estimates are.",
+    problem:
+      "Gas turbine operators measure NOx and CO with exhaust gas analysers. Analysers need calibration and maintenance, and their readings can drift or be lost during faults. Temperatures, pressures and energy yield are recorded anyway. Can they give a sensible cross-check on the emissions?",
+    whyItMatters:
+      "Gas turbines must deliver reliable energy while their combustion emissions are monitored and managed. A model that estimates emissions from routine operating data (in industry, a predictive emissions monitoring system) can support that, but only if its accuracy is measured honestly.",
+    approach: [
+      "Studied the physical system first (compressor, combustor, turbine), then explored 36,726 hourly records to answer five research questions about CO, NOx and energy yield.",
+      "Kept the other emission and the year out of the model inputs, so the model never “cheats” with information it would not have in real use.",
+      "Split the data by time: trained on the past and tested once on 2015, a year the models never saw. A random split would have looked far better (R² 0.86) than the honest result (0.27).",
+      "Found that NOx dropped by about 8–9 mg/m³ at the start of 2014 for the same operating conditions, so the NOx model is trained on 2014 only.",
+      "Compared a baseline with linear regression, random forest and gradient boosting using time-ordered cross-validation, and chose each model by a rule fixed in advance.",
+    ],
+    built: [
+      "An exploratory notebook with 14 figures and a written interpretation of five research questions",
+      "Separate NOx and CO prediction models, saved with their training ranges and test results",
+      "A SQLite database with parameterised queries, filtering and yearly summaries checked against pandas",
+      "Unusual-reading flags using a rolling robust z-score against the previous 720 hours",
+      "A Streamlit app: predict emissions, explore emissions history, and see how accurate the predictions are",
+      "Plain-language warnings when an input is outside the range the model was trained on",
+    ],
+    contribution:
+      "I did the whole project myself: the research questions, data preparation, analysis, modelling, database, application, tests and written report.",
+    tech: ["Python", "Pandas", "scikit-learn", "SQLite", "Streamlit", "Altair", "Matplotlib", "Seaborn", "pytest"],
+    evidence: [
+      { value: "36,726", label: "Hourly sensor records", note: "Five years (2011–2015), after removing 7 exact duplicates" },
+      { value: "66", label: "Automated tests", note: "Database, models, monitoring and app; all passed on 4 Dec 2026" },
+      { value: "±6.8", label: "Typical NOx error (mg/m³)", note: "On 2015 data the model never saw; 82% of predictions within ±10 mg/m³; R² = 0.32" },
+      { value: "±1.0", label: "Typical CO error (mg/m³)", note: "On 2015 data; 91% of predictions within ±2 mg/m³; R² = 0.49" },
+      { value: "4", label: "Models compared", note: "Baseline, linear regression, random forest and gradient boosting" },
+    ],
+    findings: [
+      { label: "CO vs turbine inlet temperature", value: "r = −0.71", detail: "Strongest relationship with CO. Higher inlet temperatures tended to coincide with lower CO." },
+      { label: "NOx vs ambient temperature", value: "r = −0.56", detail: "Strongest relationship with NOx, and the input the NOx model relies on most." },
+      { label: "NOx step change in 2014", value: "≈ 8–9 mg/m³ lower", detail: "For the same operating conditions, NOx was lower in every quarter of 2014. The cause is not recorded in the data." },
+      { label: "Honest test vs random split", value: "R² 0.27 vs 0.86", detail: "A random forest looked excellent on a random split, but explained far less when tested on the following year." },
+      { label: "Unusual hours flagged", value: "1,040 NOx hours (2.8%)", detail: "Unusual compared with the previous month and worth reviewing. These are not confirmed faults." },
+    ],
+    progress: [
+      { label: "Exploratory analysis and five research questions", state: "done" },
+      { label: "NOx and CO prediction models with time-based testing", state: "done" },
+      { label: "SQLite storage, Streamlit app and automated tests", state: "done" },
+      { label: "Public deployment", state: "done" },
+      { label: "Drift-aware retraining and prediction ranges", state: "next" },
+    ],
+    limitations: [
+      "Built on public data from one turbine. It is not a certified emissions monitoring system and is not deployed at any plant.",
+      "Predictions are rough estimates, not measurements. The NOx model over-predicts 2015 by about 3.7 mg/m³ on average.",
+      "Fuel flow, fuel composition and combustion settings are not in the dataset, which limits how much of the NOx variation can be explained.",
+      "Flags are statistical. They are not confirmed equipment faults or regulatory exceedances.",
+    ],
+    dataNote:
+      "Public dataset: Gas Turbine CO and NOx Emission Data Set, UCI Machine Learning Repository (doi.org/10.24432/C5WC95). These are real sensor data from a turbine in north-western Turkey. I did not collect them.",
+    screenshots: [
+      { src: "/media/projects/turbineiq/00_app_predict.webp", alt: "TurbineIQ app predicting NOx and CO from turbine operating conditions", caption: "Live app: predicted NOx and CO compared with the real measured value" },
+      { src: "/media/projects/turbineiq/00_app_history.webp", alt: "TurbineIQ emissions history chart with unusual readings marked", caption: "Emissions history, 2011–2015, with unusual hours marked" },
+      { src: "/media/projects/turbineiq/00_app_accuracy.webp", alt: "TurbineIQ chart of predicted versus measured NOx in 2015", caption: "Predicted vs measured NOx on 2015, a year the model never saw" },
+      { src: "/media/projects/turbineiq/turbine_inlet_temp_vs_co_regplot.webp", alt: "Scatter plot with regression line of turbine inlet temperature versus carbon monoxide", caption: "Analysis: turbine inlet temperature vs CO (r = −0.71)" },
+      { src: "/media/projects/turbineiq/correlation_matrix_heatmap.webp", alt: "Correlation matrix heatmap of gas turbine variables", caption: "Analysis: correlation matrix across all sensor variables" },
+      { src: "/media/projects/turbineiq/ambient_temperature_vs_NOx_regplot.webp", alt: "Scatter plot of ambient temperature versus nitrogen oxides", caption: "Analysis: ambient temperature vs NOx (r = −0.56)" },
+      { src: "/media/projects/turbineiq/boxplots_of_CO_NOx_TEY_TIT_AT_CDP.webp", alt: "Boxplots of CO, NOx, TEY, TIT, AT and CDP", caption: "Analysis: boxplots used to investigate potential outliers" },
+    ],
+    links: [
+      { label: "Open live app", href: "https://turbine-iq.streamlit.app/", kind: "live" },
+      { label: "Source code", href: "https://github.com/AminaAdenuga/TurbineIQ", kind: "source" },
+    ],
   },
 
   {
     slug: "logintel",
     title: "LogIntel",
-    subtitle: "Industrial Shift Log Digitisation",
-    status: { label: "In development · early stage", tone: "dev" },
+    subtitle: "Industrial records digitisation and search",
+    status: { label: "Live demo · working prototype", tone: "live" },
+    simple: {
+      problem:
+        "Factories and plants keep important records on paper: logbooks, maintenance notes, inspection sheets. Finding one old record can mean digging through piles of files.",
+      approach:
+        "Take a photo, let the computer read it, and always let a person check before anything is saved. Never guess a missing value, and always keep the original.",
+      solution:
+        "An app that reads photos, scans, PDFs and Word files, sorts what it finds into neat fields and tables, and lets you find any saved record by date, name, equipment or any word.",
+    },
     summary:
-      "An application exploring how handwritten shift and maintenance logbooks can become structured, searchable and validated records without losing the original page.",
+      "An app that turns paper industrial records (logbooks, maintenance records, inspection checklists, lab sheets) into checked, searchable digital records, keeping the original file every time.",
     problem:
-      "Technicians record equipment readings, observations, maintenance work and faults in paper logbooks. Those records are hard to search, compare over time or analyse.",
+      "Plants record a great deal on paper: shift logbooks, maintenance records, inspection checklists, laboratory sheets and incident reports. Paper is hard to search. Finding one maintenance record can mean opening hundreds of files, and the contents cannot easily be compared or exported.",
     whyItMatters:
-      "A logbook is an operational history. If it can be digitised reliably, it becomes usable for trend review and maintenance planning, while technicians keep the paper workflow they already trust.",
+      "Records are an operational history. If they can be digitised reliably, they become usable for trend review, maintenance planning and audits, while people keep the paper workflow they already trust.",
     approach: [
-      "Preserve the original: every uploaded page is stored unchanged and fingerprinted (SHA-256).",
-      "Extract, then verify: OCR output becomes structured data only after human review.",
-      "Never guess missing values, and make every extracted value traceable to its source page.",
-      "Measure OCR quality against hand-verified reference values before building on it.",
+      "Preserve the original: every file is stored unchanged and fingerprinted (SHA-256), so duplicates are caught.",
+      "Read, then check: text is taken directly from digital files and read with OCR from photos, and every value keeps a confidence score.",
+      "Suggest, don't force: each of 12 document types suggests its own fields, and anything else labelled on the page is kept as an extra field.",
+      "Never guess: missing values are marked “Not found”, uncertain values are highlighted, and nothing is marked Verified without a named reviewer.",
     ],
     built: [
-      "Document ingestion for images and PDFs, with fingerprinting and page rendering",
-      "A relational data model for equipment, logbooks, documents, pages, entries, measurements, parts replaced, reviews and audit events",
-      "OCR experiments comparing Tesseract and EasyOCR on handwritten table cells",
-      "Measurement extraction with numeric cleaning, a parameter registry and a human review queue",
-      "A Streamlit view for retrieving reviewed equipment readings",
+      "Capture or upload of photos, scans, PDFs, Word and TIFF files, several at once",
+      "OCR with EasyOCR and Tesseract, with table grid-line removal for handwritten sheets",
+      "Automatic document-type suggestion, field extraction, date standardisation and table rebuilding",
+      "A side-by-side review screen: the original on one side, the extracted values on the other",
+      "Search by keyword, date, person, equipment, filename, department and status, with CSV and JSON export",
+      "A full history of changes, with originals kept in PostgreSQL so they survive server restarts",
     ],
     contribution:
-      "I designed the workflow and data model, set up the ingestion and OCR evaluation experiments, and am developing the extraction and review stages.",
-    tech: ["Python", "Tesseract OCR", "EasyOCR", "PyMuPDF", "Pillow", "SQLAlchemy", "PostgreSQL", "Streamlit", "pytest"],
+      "I designed the workflow and data model, and built the reading, structuring, review, search and storage stages, the interface and the test suite.",
+    tech: ["Python", "Streamlit", "EasyOCR", "Tesseract OCR", "OpenCV", "PyMuPDF", "SQLAlchemy", "PostgreSQL", "pytest"],
     evidence: [
-      { value: "9", label: "Data models", note: "Equipment, logbook, document, page, entry, measurement, part, review, audit" },
-      { value: "30", label: "Hand-verified reference values", note: "Used to evaluate OCR output cell by cell" },
-      { value: "2", label: "OCR engines compared", note: "Tesseract and EasyOCR" },
-      { value: "18", label: "Automated tests written", note: "Database, ingestion, extraction, queries and retrieval" },
+      { value: "59/59", label: "Automated tests passed", note: "53 fast tests and 6 OCR tests, 4 Dec 2026" },
+      { value: "23/23", label: "Browser checks passed", note: "End-to-end run in Microsoft Edge" },
+      { value: "12", label: "Document types supported", note: "8 identified correctly in testing" },
+      { value: "30/30", label: "Hand-verified values read", note: "On one real handwritten compressor sheet. Other rows had misreadings, which were highlighted for checking." },
+      { value: "8", label: "File formats accepted", note: "JPG, JPEG, PNG, PDF, DOCX, TIFF, WebP and BMP" },
     ],
     progress: [
-      { label: "Project foundation and data model", state: "done" },
-      { label: "Document ingestion and page preservation", state: "done" },
-      { label: "OCR evaluation and value extraction", state: "current" },
-      { label: "Human review interface and CSV export", state: "next" },
-      { label: "Configurable logbook layouts", state: "next" },
+      { label: "Data model, ingestion and original-file preservation", state: "done" },
+      { label: "Reading, structuring and the review screen", state: "done" },
+      { label: "Search, export and change history", state: "done" },
+      { label: "Public demonstration deployment", state: "done" },
+      { label: "Automatic page straightening and user accounts", state: "next" },
     ],
     limitations: [
-      "Early-stage work. Handwriting recognition accuracy is still being evaluated, so no accuracy figure is claimed yet.",
-      "No confidential company records are published. Shared examples use sample or synthetic documents.",
-    ],
-    screenshots: [],
-    links: [],
-    visualHint: "paper log → OCR → review → record",
-  },
-
-  {
-    slug: "gas-turbine",
-    title: "Gas Turbine Emissions Analysis",
-    subtitle: "Exploratory analysis of industrial sensor data",
-    status: { label: "Completed · exploratory analysis", tone: "done" },
-    summary:
-      "A Python investigation of five years of gas turbine sensor data, asking how operating conditions relate to energy yield and to CO and NOx emissions.",
-    problem:
-      "Industrial operations generate large volumes of sensor data. Collecting it is not the hard part. The hard part is understanding what it represents and what it can, and cannot, tell us about the equipment.",
-    whyItMatters:
-      "Gas turbines must deliver reliable energy while their combustion emissions are monitored and managed. Understanding how CO, NOx and energy yield move with operating conditions supports both goals.",
-    approach: [
-      "Studied the physical system first (compressor, combustor, turbine) so every column had a meaning.",
-      "Framed five research questions before writing analysis code.",
-      "Checked data quality: combined five yearly files, confirmed no missing values and removed 7 exact duplicates.",
-      "Used descriptive statistics, distributions, boxplots, a correlation matrix and regression plots.",
-      "Interpreted results carefully: correlation is not causation, and outliers were investigated rather than deleted.",
-    ],
-    built: [
-      "A reproducible Jupyter notebook covering data loading, cleaning, univariate and bivariate analysis",
-      "14 publication-style figures (histograms, boxplots, scatter and regression plots, correlation heatmap)",
-      "A written report connecting each statistical finding to combustion chemistry and turbine operation",
-    ],
-    contribution:
-      "I carried out the whole analysis myself: framing the questions, preparing the data, building the visualisations and writing the interpretation.",
-    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter", "Git"],
-    evidence: [
-      { value: "36,726", label: "Observations analysed", note: "From 36,733 original records, after removing 7 exact duplicates" },
-      { value: "11", label: "Sensor variables", note: "Ambient, compressor, turbine, exhaust, energy and emissions" },
-      { value: "5", label: "Years of data", note: "2011–2015, hourly aggregated" },
-      { value: "5", label: "Research questions answered" },
-    ],
-    findings: [
-      { label: "CO vs turbine inlet temperature", value: "r = −0.71", detail: "Strongest relationship with CO. Higher inlet temperatures tended to coincide with lower CO." },
-      { label: "NOx vs ambient temperature", value: "r = −0.56", detail: "Strongest relationship with NOx. Cooler conditions tended to coincide with higher NOx." },
-      { label: "Energy yield vs ambient temperature", value: "r = −0.09", detail: "Very weak linear association across the full dataset." },
-      { label: "Energy yield vs compressor discharge pressure", value: "r = +0.99", detail: "These measurements track closely related operating conditions." },
-      { label: "Annual CO comparison", value: "2015 vs 2012", detail: "2015 had the highest mean CO (3.13 mg/m³). 2012 held the single highest reading (44.10 mg/m³)." },
-    ],
-    progress: [
-      { label: "Data preparation and quality checks", state: "done" },
-      { label: "Exploratory analysis and five research questions", state: "done" },
-      { label: "Written interpretation and figures", state: "done" },
-      { label: "Predictive modelling with proper evaluation", state: "next" },
-    ],
-    limitations: [
-      "Exploratory and correlational. The findings show associations, not causes.",
-      "The dataset has no timestamps, so unusual observations can be compared by year but not by exact day or hour.",
+      "A working prototype, tested on synthetic documents and one real handwritten sheet. It is not deployed in any industrial facility.",
+      "The free online demo reads typed and printed documents. Handwriting reading needs more memory and runs locally.",
+      "Handwriting accuracy varies, so every record needs a person's check. The app is designed around that.",
+      "No user accounts yet. Use the public demo only with synthetic or non-confidential documents.",
     ],
     dataNote:
-      "Public dataset: Gas Turbine CO and NOx Emission Data Set, UCI Machine Learning Repository (doi.org/10.24432/C5WC95). These are real sensor data from a turbine in north-western Turkey. I did not collect them.",
+      "Screenshots use synthetic test documents, except the review example, which shows a real handwritten compressor sheet.",
     screenshots: [
-      { src: "/media/projects/gas-turbine/turbine_inlet_temp_vs_co_regplot.webp", alt: "Scatter plot with regression line of turbine inlet temperature versus carbon monoxide", caption: "Turbine inlet temperature vs CO (r = −0.71)" },
-      { src: "/media/projects/gas-turbine/correlation_matrix_heatmap.webp", alt: "Correlation matrix heatmap of gas turbine variables", caption: "Correlation matrix across all sensor variables" },
-      { src: "/media/projects/gas-turbine/ambient_temperature_vs_NOx_regplot.webp", alt: "Scatter plot of ambient temperature versus nitrogen oxides", caption: "Ambient temperature vs NOx (r = −0.56)" },
-      { src: "/media/projects/gas-turbine/boxplots_of_CO_NOx_TEY_TIT_AT_CDP.webp", alt: "Boxplots of CO, NOx, TEY, TIT, AT and CDP", caption: "Boxplots used to investigate potential outliers" },
+      { src: "/media/projects/logintel/04_review_handwritten.webp", alt: "LogIntel review screen showing a handwritten sheet beside the extracted details", caption: "Checking a real handwritten sheet: uncertain values are highlighted" },
+      { src: "/media/projects/logintel/03_view_record.webp", alt: "LogIntel saved record view", caption: "A saved record with its original document and history" },
+      { src: "/media/projects/logintel/02_find_record.webp", alt: "LogIntel search screen with filters", caption: "Find any record by keyword, date, person or equipment" },
+      { src: "/media/projects/logintel/01_add_record.webp", alt: "LogIntel add record screen", caption: "Add a record: photograph a page or upload files" },
     ],
-    links: [{ label: "Source & notebook", href: "https://github.com/AminaAdenuga/Gas_turbine_emission_analysis", kind: "source" }],
+    links: [
+      { label: "Open live app", href: "https://log-intel.streamlit.app/", kind: "live" },
+      { label: "Source code", href: "https://github.com/AminaAdenuga/Log_Intel", kind: "source" },
+    ],
   },
 
   {
@@ -185,6 +242,14 @@ export const projects: Project[] = [
     title: "ChemWise Calculator",
     subtitle: "Chemistry calculation web application",
     status: { label: "Live", tone: "live" },
+    simple: {
+      problem:
+        "Chemistry students often get stuck on long calculations, and one small maths slip can hide whether they really understand the idea.",
+      approach:
+        "I started from the questions my own students find hardest and turned each one into a simple, step-by-step tool.",
+      solution:
+        "A free web app that works out molar mass, percentage composition and mole conversions, and shows the working so students learn while they check their answers.",
+    },
     summary:
       "A chemistry web application that simplifies common calculations and explains the working, built from my experience teaching chemistry students.",
     problem:
@@ -217,60 +282,24 @@ export const projects: Project[] = [
     ],
     visualHint: "M(H₂SO₄) = 98.08 g/mol",
   },
-
-  {
-    slug: "corroscope",
-    title: "CorroScope",
-    subtitle: "Computational support for corrosion analysis",
-    status: { label: "Live · early stage", tone: "live" },
-    summary:
-      "An early-stage research companion for corrosion studies that standardises key calculations and organises experimental records. It connects directly to my MSc research on corrosion inhibition.",
-    problem:
-      "Corrosion experiments involve repeated calculations and many experimental records. When these are handled by hand, unit errors and inconsistent results become more likely.",
-    whyItMatters:
-      "Corrosion affects the integrity of pipelines, vessels and equipment across the energy industry. Consistent calculations and well-kept records are the starting point for sound interpretation.",
-    approach: [
-      "Implemented the standard equations exactly, with units stated explicitly.",
-      "Added experiment records with CSV import and export so results can be kept and shared.",
-      "Started a second version with separate, tested calculation modules.",
-    ],
-    built: [
-      "Specimen mass loss and weight-loss corrosion rate (mm/year)",
-      "Electrochemical corrosion-rate estimation",
-      "Corrosion inhibition efficiency",
-      "Experiment records with CSV import/export, and searchable literature notes",
-      "In development (v2): adsorption studies, comparative analysis and regression",
-    ],
-    contribution: "I designed, built and deployed the application, and am developing the second version.",
-    tech: ["Python", "Streamlit", "Pandas", "pytest"],
-    evidence: [
-      { value: "Live", label: "Deployed on Streamlit Community Cloud" },
-      { value: "4", label: "Core calculation methods" },
-      { value: "27", label: "Automated tests", note: "In the v2 calculation modules (in development)" },
-    ],
-    limitations: ["Early stage. Verify outputs against laboratory protocols and relevant standards before reporting results."],
-    screenshots: [],
-    links: [
-      { label: "Open live app", href: "https://corroscope-app.streamlit.app/", kind: "live" },
-      { label: "Source code", href: "https://github.com/AminaAdenuga/Corroscope-APP", kind: "source" },
-    ],
-    visualHint: "CR = 87.6 × W / (D × A × T)",
-  },
 ];
+
+/* Old shared links keep working: ?project=gas-turbine opens TurbineIQ. */
+export const projectAliases: Record<string, string> = { "gas-turbine": "turbineiq" };
 
 /* Portfolio-wide statistics shown above the project grid. All are sums of the figures above. */
 export const projectStats: Metric[] = [
-  { value: "5", label: "Practical projects", note: "2 live applications" },
-  { value: "164", label: "Automated tests", note: "FluidIQ 115 · ChemWise 22 · CorroScope v2 27" },
+  { value: "4", label: "Live applications", note: "Each with open source code on GitHub" },
+  { value: "262", label: "Automated tests", note: "FluidIQ 115 · TurbineIQ 66 · LogIntel 59 · ChemWise 22" },
   { value: "36,726", label: "Sensor records analysed", note: "Public UCI gas turbine dataset" },
-  { value: "11", label: "Data-validation checks", note: "Implemented in FluidIQ" },
+  { value: "2", label: "Prediction models", note: "NOx and CO, tested on a year they never saw" },
 ];
 
 /* How I solve problems: the method shown above the projects. */
 export const method = [
   { title: "Understand", text: "Learn the physical system and the people who use the data before touching code.", example: "Studied turbine stages before analysing sensor columns." },
-  { title: "Organise", text: "Structure the information so that nothing is lost or silently changed.", example: "FluidIQ keeps every original entry and audits each correction." },
-  { title: "Investigate", text: "Compare options and test assumptions against evidence.", example: "Compared two OCR engines against hand-verified values." },
-  { title: "Build", text: "Use the simplest appropriate tools to make something people can use.", example: "Streamlit apps for chemistry, corrosion and fluid quality." },
-  { title: "Evaluate", text: "Test the work and state its limits honestly.", example: "164 automated tests; limitations documented in every project." },
+  { title: "Organise", text: "Structure the information so that nothing is lost or silently changed.", example: "FluidIQ and LogIntel keep every original and record each correction." },
+  { title: "Investigate", text: "Compare options and test assumptions against evidence.", example: "Compared four models on a year they had never seen." },
+  { title: "Build", text: "Use the simplest appropriate tools to make something people can use.", example: "Four live apps for chemistry, fluids, records and turbines." },
+  { title: "Evaluate", text: "Test the work and state its limits honestly.", example: "262 automated tests; limitations documented in every project." },
 ];

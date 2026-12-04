@@ -22,8 +22,8 @@ export const profile = {
     { value: "Distinction", label: "HND Chemistry" },
   ],
 
-  availability: "Open to internships, graduate trainee programmes and entry-level roles",
-  location: "Ogun State, Nigeria",
+  availability: "Open to opportunities where I can contribute and grow",
+  location: "Lagos, Nigeria",
   email: "aminaadenuga@gmail.com",
 
   social: {
@@ -86,14 +86,14 @@ export const about = {
   ],
   why: [
     "Chemistry taught me that every industrial process leaves a trail of measurements: concentrations, temperatures, pressures and quality parameters. I became increasingly interested in what happens to that information after it is recorded. How is it organised, checked and monitored? How is it used to make better operational decisions?",
-    "So I am building on my scientific foundation, not leaving it behind. I am developing practical skills in Python, SQL, data analysis and application development, and I apply them to problems I understand as a chemist: fluid quality records, handwritten shift logs, turbine emissions and corrosion data.",
+    "So I am building on my scientific foundation, not leaving it behind. I am developing practical skills in Python, SQL, data analysis and application development, and I apply them to problems I understand as a chemist: fluid quality records, paper logbooks, turbine emissions and chemistry calculations.",
   ],
   quote:
     "I want to help industrial and energy organisations turn technical measurements into organised, reliable and useful information.",
   facts: [
     { label: "Currently", value: "MSc Industrial Chemistry, Bells University of Technology" },
     { label: "Role", value: "Assistant Lecturer, OGITECH (since Nov 2023)" },
-    { label: "Based in", value: "Ogun State, Nigeria" },
+    { label: "Based in", value: "Lagos, Nigeria" },
     { label: "Membership", value: "Chemical Society of Nigeria (since April 2026)" },
   ],
 };
@@ -102,8 +102,8 @@ export const about = {
 export const storyRail = [
   { step: "01", title: "Who I am", text: "A First-Class Industrial Chemist, researcher and educator.", href: "#about" },
   { step: "02", title: "Why this direction", text: "Industrial data deserves the same rigour as the lab.", href: "#about-why" },
-  { step: "03", title: "What I have done", text: "Research, publications, teaching and five digital projects.", href: "#experience" },
+  { step: "03", title: "What I have done", text: "Research, publications, teaching and four live digital projects.", href: "#experience" },
   { step: "04", title: "How I solve problems", text: "Understand, organise, investigate, build, evaluate.", href: "#projects" },
-  { step: "05", title: "What I can contribute", text: "Lab, data, documentation and communication support.", href: "#contribute" },
-  { step: "06", title: "Let's connect", text: "Open to internships and graduate programmes.", href: "#contact" },
+  { step: "05", title: "What I can contribute", text: "Science, data, presentations and teamwork.", href: "#contribute" },
+  { step: "06", title: "Let's connect", text: "Open to opportunities where I can add value.", href: "#contact" },
 ];

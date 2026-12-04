@@ -109,7 +109,27 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
             {p.dataNote && <p className="mt-3 rounded-lg bg-white/5 px-3 py-2 text-xs leading-relaxed text-white/60">{p.dataNote}</p>}
           </div>
 
-          {/* Body: Problem → Approach → Solution → Evidence */}
+          {/* The short version, in plain words */}
+          <div className="bg-paper px-6 py-8 sm:px-10">
+            <p className="eyebrow text-[0.62rem] text-teal-700">In simple words</p>
+            <dl className="mt-5 grid gap-4 md:grid-cols-3">
+              {[
+                ["The problem", p.simple.problem],
+                ["My plan", p.simple.approach],
+                ["What I made", p.simple.solution],
+              ].map(([k, v], i) => (
+                <div key={k} className="rounded-2xl bg-white p-5 ring-1 ring-line">
+                  <dt className="flex items-center gap-2 text-sm font-semibold text-navy-900">
+                    <span className="grid size-6 place-items-center rounded-full bg-teal-500 font-mono text-[0.65rem] text-white">{i + 1}</span>
+                    {k}
+                  </dt>
+                  <dd className="mt-3 text-[0.92rem] leading-relaxed text-charcoal/85">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Body: Problem → Approach → Solution → Evidence (the detailed version) */}
           <div className="divide-y divide-line">
             <Block n="01" title="The problem">
               <p>{p.problem}</p>
