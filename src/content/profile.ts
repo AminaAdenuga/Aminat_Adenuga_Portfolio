@@ -9,10 +9,10 @@ export const profile = {
   givenNames: "Aminat Aderonke",
   firstName: "Aminat",
 
-  headline: ["Industrial Chemist", "Energy Operations", "Digitalisation & Data Analytics"],
+  headline: ["Industrial Chemist", "Energy & Renewables", "Digitalisation & Data Analytics"],
 
   intro:
-    "Bridging scientific understanding with data and digital technologies to explore practical solutions for industrial and energy operations.",
+    "Bridging science, data and digital tools to find practical answers for industry and the energy transition, from oil and gas to solar.",
 
   availability: "Open to opportunities where I can contribute and grow",
   location: "Lagos, Nigeria",
@@ -61,7 +61,7 @@ export const about = {
     "A First-Class graduate and the Overall Best Graduating Student of Crawford University. I teach chemistry, publish research and build practical digital tools. My research spans environmental analysis, green nanomaterials and, for my MSc, green corrosion inhibitors for mild steel.",
   ],
   why: [
-    "Every industrial process leaves a trail of measurements. I became curious about what happens to them next: how they are checked, organised and used to make decisions. So I am adding Python, SQL and app development to my chemistry, and using them on problems I understand as a chemist.",
+    "Every industrial process leaves a trail of measurements. I became curious about what happens to them next: how they are checked, organised and used to make decisions. So I am adding Python, SQL and app development to my chemistry, and using them on problems I understand as a chemist. I am especially drawn to renewable energy and the energy transition.",
   ],
   facts: [
     { label: "Currently", value: "MSc Industrial Chemistry, Bells University of Technology" },
@@ -75,7 +75,7 @@ export const about = {
 export const storyRail = [
   { step: "01", title: "Who I am", text: "A First-Class Industrial Chemist, researcher and educator.", href: "#about" },
   { step: "02", title: "Why this direction", text: "Industrial data deserves the same rigour as the lab.", href: "#about-why" },
-  { step: "03", title: "What I have done", text: "Research, publications, teaching and four live digital projects.", href: "#experience" },
+  { step: "03", title: "What I have done", text: "Research, publications, teaching and five live digital projects.", href: "#experience" },
   { step: "04", title: "How I solve problems", text: "Understand, organise, investigate, build, evaluate.", href: "#projects" },
   { step: "05", title: "What I can contribute", text: "Science, data, presentations and teamwork.", href: "#contribute" },
   { step: "06", title: "Let's connect", text: "Open to opportunities where I can add value.", href: "#contact" },

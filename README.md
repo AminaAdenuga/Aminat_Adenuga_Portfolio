@@ -37,7 +37,7 @@ Everything is in `src/content/`:
 | File | Contains |
 |---|---|
 | `profile.ts` | Name, headline, intro, highlights, biography (who/why), contact details, social links, media paths |
-| `projects.ts` | The four projects, their plain-English summaries (`simple`), evidence metrics, portfolio-wide statistics and the problem-solving method |
+| `projects.ts` | The five projects, their plain-English summaries (`simple`), evidence metrics, portfolio-wide statistics and the problem-solving method |
 | `career.ts` | Experience & leadership timeline, education |
 | `research.ts` | Publications, conference papers and ongoing research (add `link` when a DOI or URL exists) |
 | `credentials.ts` | Certifications, achievements and the three next certifications (Energy & Industry Readiness) |

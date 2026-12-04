@@ -16,12 +16,12 @@ export const strengths = [
   },
   {
     title: "Industrial Awareness",
-    text: "I understand measurements, quality records and why processes depend on reliable data.",
+    text: "Measurements, quality records and energy systems, from gas turbines to rooftop solar.",
     tags: ["Measurements", "QA/QC", "Records"],
   },
   {
     title: "Data & Digital Capabilities",
-    text: "Python, SQL and Streamlit, used to build four live applications.",
+    text: "Python, SQL and Streamlit, used to build five live applications.",
     tags: ["Python", "Pandas", "SQL", "Streamlit"],
   },
   {
@@ -45,6 +45,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Environmental Chemistry", level: "established" },
       { name: "Materials Chemistry", level: "established" },
       { name: "Corrosion Studies", level: "established" },
+      { name: "Solar Resource & PV Output Assessment", level: "applied" },
       { name: "Laboratory Analysis", level: "established" },
       { name: "Scientific Research", level: "established" },
       { name: "AAS & FTIR Interpretation", level: "established" },
@@ -61,6 +62,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Exploratory Data Analysis", level: "applied" },
       { name: "Data Visualisation", level: "applied" },
       { name: "SPSS", level: "applied" },
+      { name: "Excel", level: "applied" },
+      { name: "Power BI", level: "applied" },
       { name: "SQL (SQLite)", level: "applied" },
       { name: "PostgreSQL", level: "developing" },
     ],
@@ -95,9 +98,9 @@ export const contributions = [
     evidence: "Published AAS research · FluidIQ",
   },
   {
-    title: "Data & Reporting",
-    text: "Cleaning, organising and analysing data, then reporting it plainly.",
-    evidence: "TurbineIQ · 36,726 sensor records",
+    title: "Energy & Renewables Analysis",
+    text: "Turning energy data into clear answers, from turbine emissions to rooftop solar output.",
+    evidence: "SolarIQ · TurbineIQ",
   },
   {
     title: "Records & Digitalisation",
@@ -133,6 +136,7 @@ export const softSkills = [
 
 export const contributionRoles = [
   "Energy and oil & gas operations",
+  "Renewable energy and the energy transition",
   "Laboratory and quality assurance",
   "Technical and production support",
   "Data management and reporting",

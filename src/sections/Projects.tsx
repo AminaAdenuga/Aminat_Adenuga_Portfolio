@@ -60,7 +60,7 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
         <FeaturedProject project={featured} onOpen={onOpen} />
 
         {/* Grid */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {rest.map((p, i) => (
             <ProjectCard key={p.slug} project={p} onOpen={onOpen} delay={i * 60} />
           ))}
@@ -112,7 +112,13 @@ function FeaturedProject({ project: p, onOpen }: { project: Project; onOpen: (s:
           )}
           {p.dataNote && (
             <p className="mt-3 flex flex-wrap items-center gap-2 px-1 text-[0.72rem] text-white/50">
-              <SyntheticBadge /> Screenshots use synthetic demonstration data.
+              {p.evidence.some((m) => m.synthetic) ? (
+                <>
+                  <SyntheticBadge /> Screenshots use synthetic demonstration data.
+                </>
+              ) : (
+                p.dataNote
+              )}
             </p>
           )}
           <div className="mt-6 px-1">
@@ -174,7 +180,7 @@ function FeaturedProject({ project: p, onOpen }: { project: Project; onOpen: (s:
 function ProjectCard({ project: p, onOpen, delay }: { project: Project; onOpen: (s: string) => void; delay: number }) {
   return (
     <article
-      className="reveal group flex flex-col overflow-hidden rounded-[24px] border md:max-lg:last:odd:col-span-2 border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
+      className="reveal group flex flex-col overflow-hidden rounded-[24px] border md:last:odd:col-span-2 border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
       style={{ ["--d" as string]: `${delay}ms` }}
     >
       <div className="p-2.5 pb-0">

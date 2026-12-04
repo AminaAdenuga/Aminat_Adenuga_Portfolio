@@ -13,11 +13,84 @@ import type { Metric, Project } from "./types";
 
 export const projects: Project[] = [
   {
+    slug: "solariq",
+    title: "SolarIQ",
+    subtitle: "Solar resource & rooftop PV output assessment for Nigeria",
+    status: { label: "Live · renewable energy", tone: "live" },
+    featured: true,
+    simple: {
+      problem:
+        "When the power goes off, many Nigerian homes and businesses switch on noisy, costly diesel generators. Rooftop solar could help, but people first need to know: how much electricity would the panels really make here, even in the rainy season?",
+      approach:
+        "I took 20 years of free NASA satellite data on sunshine for five Nigerian cities and used simple formulas that anyone can check on a calculator.",
+      solution:
+        "An app that shows how much electricity a solar system would make each month in each city, and how much diesel and pollution it could replace.",
+    },
+    summary:
+      "A live app that estimates month-by-month rooftop solar output for five Nigerian cities from 20 years of NASA satellite data, and converts it into the diesel and CO₂e it could replace.",
+    problem:
+      "Many Nigerian homes and businesses rely on diesel or petrol generators when grid power fails, which is expensive, noisy and polluting. Rooftop solar is an obvious alternative, but planners first need a credible answer to a simple question: how much electricity would it actually produce here, in each month, including the rainy season?",
+    whyItMatters:
+      "Honest, month-by-month numbers, including the weakest rainy-season months, are the starting point for deciding where solar makes sense and what it would displace. It is a resource assessment, not a financial model: costs and payback are deliberately out of scope.",
+    approach: [
+      "Pulled 20 complete years (2005–2024) of NASA POWER monthly data for Kano, Abuja, Ibadan, Lagos and Port Harcourt.",
+      "Read the units from every response, treated NASA's −999 fill value as missing (none were found) and cross-checked the monthly table against NASA's own annual value.",
+      "Kept the method simple enough to check on a calculator: daily output = solar energy × system size × performance ratio.",
+      "Recorded every assumption with its source (IEA PVPS, UK government emission factors, a generator datasheet) and always showed the 20-year low–high range, never the average alone.",
+    ],
+    built: [
+      "A tested data pipeline from the NASA POWER API to a clean monthly dataset",
+      "Monthly and annual PV output and specific yield for any system size and performance ratio",
+      "A cloud-loss analysis comparing actual sunlight with clear-sky sunlight",
+      "Diesel and CO₂e avoided, with low, central and high generator-load cases",
+      "An optional panel-heat correction",
+      "A Streamlit app with no calculations inside it: all logic lives in small, typed, tested functions",
+    ],
+    contribution: "I did the whole project myself: the question, data pipeline, analysis notebook, calculations, app and tests.",
+    tech: ["Python", "Pandas", "NASA POWER API", "Plotly", "Streamlit", "pytest"],
+    evidence: [
+      { value: "20 yrs", label: "NASA satellite data", note: "2005–2024, for five Nigerian cities" },
+      { value: "73", label: "Automated tests", note: "None call the real API; they use a saved sample response" },
+      { value: "7,204", label: "kWh a year from 5 kWp in Abuja", note: "Range 7,014–7,375 kWh over 20 years; Port Harcourt: 5,651 kWh" },
+      { value: "49%", label: "Sunlight lost to cloud", note: "Port Harcourt in July, the rainy-season peak" },
+      { value: "3,364", label: "Litres of diesel avoided a year", note: "5 kWp in Abuja, if the solar output replaced generator power; range 2,579–5,281 L" },
+    ],
+    findings: [
+      { label: "Sunniest vs least sunny city", value: "Kano +44%", detail: "Kano receives 44% more solar energy than Port Harcourt." },
+      { label: "Weakest months", value: "July–August", detail: "Cloud explains the whole seasonal dip. Under clear skies, the rainy months would actually be brighter." },
+      { label: "Year-to-year stability", value: "4.7–6.4%", detail: "The best and worst of 20 years differ only slightly, but single months vary much more." },
+      { label: "CO₂e avoided, 5 kWp in Abuja", value: "≈ 8,954 kg a year", detail: "If replacing a generator at half load; range 6,864–14,054 kg." },
+    ],
+    progress: [
+      { label: "NASA data pipeline and cleaning checks", state: "done" },
+      { label: "Solar resource, cloud and PV output analysis", state: "done" },
+      { label: "Diesel and CO₂e scenarios, app and tests", state: "done" },
+      { label: "Public deployment", state: "done" },
+      { label: "Tilt and orientation model; daily forecasting", state: "next" },
+    ],
+    limitations: [
+      "Satellite data covering cells of roughly 55 km, not a site measurement. Local shading and microclimate are not captured.",
+      "Flat-surface estimates with one performance ratio for all losses; no tilt or orientation model yet.",
+      "Diesel and CO₂e are “if replaced” scenarios based on one generator datasheet.",
+      "No prices, tariffs or payback, by design.",
+    ],
+    dataNote: "Data: NASA POWER (Langley Research Center), Monthly and Annual v2.10.1. Real satellite-derived data, not site measurements.",
+    screenshots: [
+      { src: "/media/projects/solariq/01_output.webp", alt: "SolarIQ app showing yearly and monthly solar output for a 5 kWp system in Abuja", caption: "Monthly output for 5 kWp in Abuja, with the 20-year range" },
+      { src: "/media/projects/solariq/02_cities.webp", alt: "Bar chart comparing solar yield in five Nigerian cities", caption: "Kano yields 44% more per kWp than Port Harcourt" },
+      { src: "/media/projects/solariq/03_cloud.webp", alt: "Chart comparing clear-sky and actual sunlight through the year in Abuja", caption: "Why the dip: cloud, not a weaker sun" },
+    ],
+    links: [
+      { label: "Open live app", href: "https://solar--iq.streamlit.app/", kind: "live" },
+      { label: "Source code", href: "https://github.com/AminaAdenuga/SolarIQ", kind: "source" },
+    ],
+  },
+
+  {
     slug: "fluidiq",
     title: "FluidIQ",
     subtitle: "Industrial Fluid Properties & Quality Monitoring System",
     status: { label: "Live demo · working prototype", tone: "live" },
-    featured: true,
     simple: {
       problem:
         "Labs test liquids like drilling mud, cooling water and wastewater. The results are often written on paper or copied between spreadsheets, so numbers get typed wrong and nobody can tell who changed what.",
@@ -292,10 +365,10 @@ export const projectAliases: Record<string, string> = { "gas-turbine": "turbinei
 
 /* Portfolio-wide statistics shown above the project grid. All are sums of the figures above. */
 export const projectStats: Metric[] = [
-  { value: "4", label: "Live applications", note: "Each with open source code on GitHub" },
-  { value: "262", label: "Automated tests", note: "FluidIQ 115 · TurbineIQ 66 · LogIntel 59 · ChemWise 22" },
-  { value: "36,726", label: "Sensor records analysed", note: "Public UCI gas turbine dataset" },
-  { value: "2", label: "Prediction models", note: "NOx and CO, tested on a year they never saw" },
+  { value: "5", label: "Live applications", note: "Each with open source code on GitHub" },
+  { value: "335", label: "Automated tests", note: "FluidIQ 115 · SolarIQ 73 · TurbineIQ 66 · LogIntel 59 · ChemWise 22" },
+  { value: "20 yrs", label: "of NASA solar data analysed", note: "Rooftop solar for five Nigerian cities" },
+  { value: "36,726", label: "Turbine sensor records analysed", note: "Public UCI gas turbine dataset" },
 ];
 
 /* How I solve problems: the method shown above the projects. */
