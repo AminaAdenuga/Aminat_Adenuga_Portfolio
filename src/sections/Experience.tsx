@@ -16,7 +16,7 @@ export default function Experience() {
                 Teaching, representing and <em className="text-violet-800">organising</em>
               </>
             }
-            intro="My roles at Ogun State Institute of Technology have built the communication, documentation and coordination skills that technical teams depend on."
+            intro="Teaching, public speaking and data committee work at Ogun State Institute of Technology."
           />
           <div className="reveal mt-10 rounded-2xl bg-paper p-6">
             <p className="eyebrow text-[0.62rem] text-teal-700">Transferable capabilities</p>

@@ -18,7 +18,7 @@ export default function Education() {
               A consistent record of <em className="text-violet-800">distinction</em>
             </>
           }
-          intro="From laboratory technology to an MSc in Industrial Chemistry: each stage built on the last, with top-tier results throughout."
+          intro="From laboratory technology to an MSc, with top results at every stage."
         />
 
         <ol className="relative mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

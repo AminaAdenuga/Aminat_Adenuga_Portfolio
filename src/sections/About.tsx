@@ -17,11 +17,6 @@ export default function About() {
                 </>
               }
             />
-            <figure className="reveal mt-10 border-l-2 border-teal-500 pl-6">
-              <blockquote className="font-display text-xl italic leading-snug text-navy-900 sm:text-2xl">
-                “{about.quote}”
-              </blockquote>
-            </figure>
             <dl className="reveal mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {about.facts.map((f) => (
                 <div key={f.label} className="bg-white p-5">

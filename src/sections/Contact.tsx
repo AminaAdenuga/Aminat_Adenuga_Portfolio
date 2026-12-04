@@ -41,7 +41,7 @@ export default function Contact() {
                 Let’s turn technical information into <em className="text-teal-300">better decisions</em>
               </>
             }
-            intro="I’m open to opportunities where my background in chemistry, data and communication can make a difference, in energy, industry, laboratories, research or data. If you think I could add value to your team, I would be glad to talk."
+            intro="Open to opportunities in energy, industry, laboratories, research and data. If you think I could add value to your team, let’s talk."
             dark
           />
 

@@ -24,15 +24,11 @@ Until a file exists, an elegant placeholder is shown instead.
 | What | Put it here | Notes |
 |---|---|---|
 | **Professional photo** | `public/media/profile/aminat.jpg` | `.webp`, `.jpg`, `.jpeg` or `.png` all work. A portrait (4:5) of at least 1000 px tall is ideal. The image is cropped, never stretched. To move the crop, change `photo.focus` in `src/content/profile.ts` (e.g. `"50% 15%"` shows more of the top). |
-| **Video pitch** | `public/media/video/meet-aminat.mp4` | Optional extra: `meet-aminat.webm`. It never autoplays. |
-| **Video thumbnail** | `public/media/video/meet-aminat-poster.jpg` | Shown before the video plays. 16:9, e.g. 1280×720. |
-| **Video captions** | `public/media/video/meet-aminat.vtt` | Optional, WebVTT format. |
-| **Video transcript** | `src/content/profile.ts` → `video.transcript` | One paragraph per string. Hidden while empty. |
 | **CV** | `public/cv/Adenuga-Aminat-Aderonke-CV.pdf` | Currently your *GET Energy Intern CV* (Nov 2026). Replace the file and keep the name. |
 | **Project screenshots** | `public/media/projects/<project>/` | Then list them in `src/content/projects.ts` under `screenshots`. WebP or PNG, around 1600 px wide. |
 | **Certificates** | `public/media/certificates/` | Then set `file`, `credentialId` and `verifyUrl` in `src/content/credentials.ts`. |
 
-While running `npm run dev`, the hero and video areas also show a **Dev preview** button. It lets you try a photo or video before adding it. The preview is not saved, and visitors never see the button.
+While running `npm run dev`, the hero also shows a **Dev preview** button when no photo exists. It lets you try a photo before adding it. The preview is not saved, and visitors never see the button.
 
 ## Where to edit the words
 
@@ -48,7 +44,7 @@ Everything is in `src/content/`:
 | `skills.ts` | What I Bring, skill groups and levels, How I Can Contribute |
 
 ### Energy & Industry Readiness
-`nextCertifications` in `credentials.ts` lists three free certifications, all **Planned**.
+`nextCertifications` in `credentials.ts` lists three free industry certifications. The site no longer shows a status label, but keep `status` up to date for your own tracking.
 When you enrol, change one to `"In Progress"`. When you finish, change it to `"Completed"` and add `date`, `credentialId`, `verifyUrl` and `file`.
 Once it is complete you can also copy it into the `certifications` list above it.
 

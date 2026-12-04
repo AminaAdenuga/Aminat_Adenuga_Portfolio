@@ -3,7 +3,6 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
 import Hero from "./sections/Hero";
-import MeetAminat from "./sections/MeetAminat";
 import About from "./sections/About";
 import WhatIBring from "./sections/WhatIBring";
 import Skills from "./sections/Skills";
@@ -56,7 +55,6 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <MeetAminat />
         <About />
         <WhatIBring />
         <Skills />

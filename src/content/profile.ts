@@ -13,14 +13,6 @@ export const profile = {
 
   intro:
     "Bridging scientific understanding with data and digital technologies to explore practical solutions for industrial and energy operations.",
-  support:
-    "I combine a strong foundation in Industrial Chemistry and scientific research with developing skills in programming, data analytics and digital application development.",
-
-  highlights: [
-    { value: "First Class", label: "BSc Industrial Chemistry" },
-    { value: "4.96/5.00", label: "Undergraduate CGPA" },
-    { value: "Distinction", label: "HND Chemistry" },
-  ],
 
   availability: "Open to opportunities where I can contribute and grow",
   location: "Lagos, Nigeria",
@@ -51,21 +43,6 @@ export const profile = {
   },
 
   /* ---------------------------------------------------------------------------
-     30-SECOND VIDEO PITCH
-     Put your video in /public/media/video/ as meet-aminat.mp4 (and optionally
-     meet-aminat.webm). Add a thumbnail as meet-aminat-poster.jpg.
-     Optional captions: meet-aminat.vtt (WebVTT).
-     ------------------------------------------------------------------------- */
-  video: {
-    mp4: "/media/video/meet-aminat.mp4",
-    webm: "/media/video/meet-aminat.webm",
-    poster: "/media/video/meet-aminat-poster.jpg",
-    captions: "/media/video/meet-aminat.vtt",
-    /* Paste your transcript here, one paragraph per string. Leave empty to hide it. */
-    transcript: [] as string[],
-  },
-
-  /* ---------------------------------------------------------------------------
      CV DOWNLOAD — replace the PDF in /public/cv/ and keep the same file name,
      or change the path below.
      ------------------------------------------------------------------------- */
@@ -81,15 +58,11 @@ export const profile = {
 
 export const about = {
   who: [
-    "I am an Industrial Chemist and Assistant Lecturer at Ogun State Institute of Technology (OGITECH), where I teach chemistry to National Diploma and Higher National Diploma students. I graduated from Crawford University with First-Class honours as the Overall Best Graduating Student, and I am now studying for an MSc in Industrial Chemistry at Bells University of Technology.",
-    "My research has taken me from heavy-metal and pesticide analysis in food, soil and water, to green nanomaterials and biomass-derived activated carbon. My MSc work now focuses on green corrosion inhibitors for mild steel. Through it I have learned to work carefully with samples, interpret instrumental data such as AAS and FTIR, document methods and present findings clearly.",
+    "A First-Class graduate and the Overall Best Graduating Student of Crawford University. I teach chemistry, publish research and build practical digital tools. My research spans environmental analysis, green nanomaterials and, for my MSc, green corrosion inhibitors for mild steel.",
   ],
   why: [
-    "Chemistry taught me that every industrial process leaves a trail of measurements: concentrations, temperatures, pressures and quality parameters. I became increasingly interested in what happens to that information after it is recorded. How is it organised, checked and monitored? How is it used to make better operational decisions?",
-    "So I am building on my scientific foundation, not leaving it behind. I am developing practical skills in Python, SQL, data analysis and application development, and I apply them to problems I understand as a chemist: fluid quality records, paper logbooks, turbine emissions and chemistry calculations.",
+    "Every industrial process leaves a trail of measurements. I became curious about what happens to them next: how they are checked, organised and used to make decisions. So I am adding Python, SQL and app development to my chemistry, and using them on problems I understand as a chemist.",
   ],
-  quote:
-    "I want to help industrial and energy organisations turn technical measurements into organised, reliable and useful information.",
   facts: [
     { label: "Currently", value: "MSc Industrial Chemistry, Bells University of Technology" },
     { label: "Role", value: "Assistant Lecturer, OGITECH (since Nov 2023)" },

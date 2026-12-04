@@ -11,27 +11,27 @@ import type { SkillGroup } from "./types";
 export const strengths = [
   {
     title: "Scientific Foundation",
-    text: "Industrial chemistry, laboratory analysis, materials and environmental chemistry, built on First-Class study and published research.",
+    text: "First-Class Industrial Chemistry, published research and hands-on laboratory analysis.",
     tags: ["AAS", "FTIR", "Corrosion", "Materials"],
   },
   {
     title: "Industrial Awareness",
-    text: "I understand measurements, technical records, quality monitoring and why industrial processes depend on reliable data.",
+    text: "I understand measurements, quality records and why processes depend on reliable data.",
     tags: ["Measurements", "QA/QC", "Records"],
   },
   {
     title: "Data & Digital Capabilities",
-    text: "Python, SQL, data organisation, analysis, visualisation and Streamlit application development.",
+    text: "Python, SQL and Streamlit, used to build four live applications.",
     tags: ["Python", "Pandas", "SQL", "Streamlit"],
   },
   {
     title: "Research & Problem-Solving",
-    text: "Research methods, technical interpretation, documentation and systematic investigation of questions.",
+    text: "Clear questions, careful methods and honest interpretation.",
     tags: ["Methods", "Interpretation", "Writing"],
   },
   {
     title: "Communication & Collaboration",
-    text: "Teaching, public speaking, presentations and slides, teamwork, and explaining technical information clearly.",
+    text: "Teaching, public speaking, presentations and teamwork.",
     tags: ["Presentations", "Public speaking", "Teamwork"],
   },
 ];
@@ -91,33 +91,28 @@ export const skillGroups: SkillGroup[] = [
 export const contributions = [
   {
     title: "Technical & Scientific Support",
-    text: "My chemistry background and research experience can support laboratory activities, sample management, technical documentation and the handling of scientific information.",
-    evidence: "Published AAS research · FluidIQ sample workflow",
+    text: "Laboratory work, sample management and clear technical documentation.",
+    evidence: "Published AAS research · FluidIQ",
   },
   {
-    title: "Data Organisation & Reporting",
-    text: "My developing Python, SQL and analytics skills can support data cleaning, record organisation, basic analysis and clear reporting.",
-    evidence: "TurbineIQ: 36,726 sensor records, 2 prediction models",
+    title: "Data & Reporting",
+    text: "Cleaning, organising and analysing data, then reporting it plainly.",
+    evidence: "TurbineIQ · 36,726 sensor records",
   },
   {
-    title: "Operational Documentation",
-    text: "My work on digitalisation and document processing can help turn paper technical records into organised, searchable information.",
-    evidence: "LogIntel: paper records to searchable digital records",
-  },
-  {
-    title: "Research & Problem-Solving",
-    text: "My research background helps me approach problems systematically, interpret information carefully and communicate findings.",
-    evidence: "2 journal articles · 3 conference presentations",
+    title: "Records & Digitalisation",
+    text: "Turning paper technical records into organised, searchable information.",
+    evidence: "LogIntel",
   },
   {
     title: "Presentations & Communication",
-    text: "I prepare clear slides and presentations, speak confidently to large audiences, and explain technical ideas in simple words. I write clearly too, from reports to everyday emails.",
-    evidence: "Best Poster Presenter (LASU 2025) · Institutional Orator · conference talks",
+    text: "Clear slides, confident talks and technical ideas explained simply.",
+    evidence: "Best Poster Presenter (LASU 2025) · Institutional Orator",
   },
   {
     title: "Teamwork & Collaboration",
-    text: "I am a team player. I work well with colleagues, students and committees, share what I know, listen, and stay calm and reliable when deadlines are close.",
-    evidence: "Committee on Data Analysis · teaching teams · research collaborations",
+    text: "A reliable team player who shares knowledge, listens and meets deadlines.",
+    evidence: "Committee on Data Analysis · research collaborations",
   },
 ];
 

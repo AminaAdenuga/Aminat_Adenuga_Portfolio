@@ -2,13 +2,6 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { contributionRoles, contributions, softSkills } from "../content/skills";
 import { SectionHeader } from "../components/ui";
 
-const summary = [
-  "A strong scientific foundation",
-  "Practical data and digital skills, shown in live apps",
-  "Confident presenter and clear communicator",
-  "A team player who learns fast",
-];
-
 export default function Contribute() {
   return (
     <section id="contribute" aria-labelledby="contribute-title" className="bg-white py-24 sm:py-32">
@@ -22,7 +15,7 @@ export default function Contribute() {
               How I can <em className="text-violet-800">contribute</em>
             </>
           }
-          intro="Practical ways I can add value to a team from day one, while continuing to learn from the people around me."
+          intro="How I can add value to a team from day one."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
@@ -65,22 +58,6 @@ export default function Contribute() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-800 to-navy-900 p-7 text-white">
-              <div aria-hidden className="grid-lines absolute inset-0 opacity-60" />
-              <div className="relative">
-                <p className="eyebrow text-[0.62rem] text-teal-300">In short</p>
-                <p className="mt-4 font-display text-2xl leading-snug">
-                  A chemist who understands data, communicates clearly and works well with people, ready to add value and keep growing.
-                </p>
-                <ul className="mt-6 space-y-2.5">
-                  {summary.map((s) => (
-                    <li key={s} className="flex items-center gap-3 text-sm text-white/80">
-                      <span className="size-1.5 rounded-full bg-teal-400" /> {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </div>
         </div>

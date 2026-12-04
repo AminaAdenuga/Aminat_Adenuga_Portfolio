@@ -26,7 +26,7 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
               Featured projects. <em className="text-lavender-300">The work, not just the tools.</em>
             </>
           }
-          intro="Each project follows the same thread: a real problem, a simple plan, a working solution and evidence you can check. Every app is live, so you can try it yourself."
+          intro="Real problems, simple plans, working apps. Every one is live, so you can try it yourself."
           dark
         />
 
@@ -39,7 +39,6 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
                 <h3 className="font-display text-lg text-white">{m.title}</h3>
               </div>
               <p className="mt-3 text-[0.83rem] leading-relaxed text-white/65">{m.text}</p>
-              <p className="mt-3 border-t border-white/10 pt-3 text-[0.75rem] italic leading-snug text-lavender-200/80">{m.example}</p>
             </li>
           ))}
         </ol>

@@ -1,7 +1,7 @@
 import { Cpu, Flame, ShieldCheck } from "lucide-react";
 import { nextCertifications } from "../content/credentials";
 import { SectionHeader } from "../components/ui";
-import { CredentialLinks, StatusBadge } from "../components/CredentialRow";
+import { CredentialLinks } from "../components/CredentialRow";
 
 const icons = { flame: Flame, shield: ShieldCheck, cpu: Cpu };
 
@@ -17,25 +17,15 @@ export default function Readiness() {
           <SectionHeader
             id="readiness-title"
             index="09"
-            eyebrow="Professional development"
+            eyebrow="Industry knowledge"
             title={
               <>
-                Energy & industry <em className="text-lavender-300">readiness</em>
+                Industry <em className="text-lavender-300">certifications</em>
               </>
             }
-            intro="Three focused certifications I am taking next, chosen to connect my chemistry and data work to energy and industrial operations."
+            intro="Certifications I am pursuing to deepen my knowledge of energy and industrial operations."
             dark
           />
-          <div className="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-5 lg:max-w-xs">
-            <p className="text-sm leading-relaxed text-white/70">
-              These are <strong className="text-white">planned</strong>, not certificates already earned. Each label changes only when I start or finish the course.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <StatusBadge status="Completed" dark />
-              <StatusBadge status="In Progress" dark />
-              <StatusBadge status="Planned" dark />
-            </div>
-          </div>
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -43,11 +33,10 @@ export default function Readiness() {
             const Icon = icons[c.icon];
             return (
               <article key={c.title} className="reveal card-dark flex flex-col p-7" style={{ ["--d" as string]: `${i * 70}ms` }}>
-                <div className="flex items-start justify-between gap-4">
+                <div>
                   <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-teal-500/25 to-violet-700/30 text-teal-300 ring-1 ring-white/10">
                     <Icon className="size-5" strokeWidth={1.7} />
                   </span>
-                  <StatusBadge status={c.status} dark />
                 </div>
                 <p className="mt-6 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-teal-300">{c.area}</p>
                 <h3 className="mt-2 text-xl font-medium text-white">{c.title}</h3>

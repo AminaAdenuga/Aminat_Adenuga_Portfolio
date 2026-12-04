@@ -262,25 +262,28 @@ export const projects: Project[] = [
       "Wrote automated tests for the calculation functions before redesigning the interface.",
     ],
     built: [
-      "Molar mass calculation from chemical formulae",
-      "Percentage composition",
-      "Mass-to-mole and mole-to-mass conversions",
-      "Particle calculations",
-      "Element information lookup with guided explanations",
+      "Molar mass calculation from chemical formulae, with the working formula shown",
+      "Percentage composition by mass of each element",
+      "Mass-to-moles and moles-to-mass conversions",
+      "Moles-to-particles and particles-to-moles conversions",
+      "Element information lookup from the periodic table",
+      "A light and dark mode for comfortable studying",
     ],
     contribution: "I designed, built, tested and deployed the application.",
     tech: ["Python", "Streamlit", "pytest", "Git & GitHub"],
     evidence: [
       { value: "Live", label: "Deployed on Streamlit Community Cloud" },
       { value: "22", label: "Automated tests", note: "Covering the calculation functions" },
-      { value: "5", label: "Calculation tools" },
+      { value: "7", label: "Calculation tools", note: "As listed in the live app (v2.0)" },
     ],
-    screenshots: [],
+    screenshots: [
+      { src: "/media/projects/chemwise/01_molar_mass.webp", alt: "ChemWise molar mass calculator showing the molar mass of H2SO4", caption: "Molar mass of H₂SO₄, with the working formula shown" },
+      { src: "/media/projects/chemwise/02_dashboard.webp", alt: "ChemWise dashboard listing the chemistry tools", caption: "The ChemWise workspace: seven chemistry tools in one place" },
+    ],
     links: [
       { label: "Open live app", href: "https://chemwisecalculator.streamlit.app/", kind: "live" },
       { label: "Source code", href: "https://github.com/AminaAdenuga/chemwise_calculator_app", kind: "source" },
     ],
-    visualHint: "M(H₂SO₄) = 98.08 g/mol",
   },
 ];
 

@@ -21,7 +21,7 @@ export default function WhatIBring() {
               What I bring <em className="text-lavender-300">to the table</em>
             </>
           }
-          intro="A scientist’s discipline, combined with growing digital capability and the communication skills of an educator."
+          intro="A scientist’s discipline, digital skills and an educator’s voice."
           dark
         />
 

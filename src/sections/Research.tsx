@@ -38,7 +38,7 @@ export default function Research() {
                 Evidence-led science, <em className="text-violet-800">openly shared</em>
               </>
             }
-            intro="Environmental analysis, materials and green chemistry: research that trained me to measure carefully, interpret honestly and communicate clearly."
+            intro="Environmental analysis, materials and green chemistry."
           />
           <div className="reveal flex gap-3">
             <div className="rounded-2xl border border-line px-5 py-4 text-center">

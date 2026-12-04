@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ArrowDown, ArrowRight, Award, Download, ImagePlus, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, FlaskConical, ImagePlus, Mail, MonitorSmartphone } from "lucide-react";
 import { profile } from "../content/profile";
 import { ButtonLink, SmartImage, isDev } from "../components/ui";
 import { HexRing, MeasureScale, ProcessFlow, Viewfinder } from "../components/Motifs";
@@ -51,9 +51,6 @@ export default function Hero() {
           <p className="reveal mt-7 max-w-xl font-display text-xl leading-snug text-white/90 sm:text-[1.6rem]" style={{ ["--d" as string]: "200ms" }}>
             {profile.intro}
           </p>
-          <p className="reveal mt-4 max-w-xl text-[0.98rem] leading-relaxed text-white/60" style={{ ["--d" as string]: "240ms" }}>
-            {profile.support}
-          </p>
 
           <div className="reveal mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "300ms" }}>
             <ButtonLink href="#projects" icon={<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}>
@@ -72,20 +69,6 @@ export default function Hero() {
             </ButtonLink>
           </div>
 
-          {/* Achievement indicators styled as instrument readouts */}
-          <dl
-            className="reveal mt-12 grid max-w-xl grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm"
-            style={{ ["--d" as string]: "360ms" }}
-          >
-            {profile.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col-reverse justify-end px-3 py-4 sm:px-5">
-                <dt className="mt-1 font-mono text-[0.6rem] uppercase leading-tight tracking-[0.14em] text-white/50 sm:text-[0.66rem]">
-                  {h.label}
-                </dt>
-                <dd className="font-display text-lg font-medium text-white sm:text-2xl">{h.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Portrait column */}
@@ -93,7 +76,7 @@ export default function Hero() {
       </div>
 
       <a
-        href="#meet"
+        href="#about"
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-white/45 transition hover:text-white lg:flex"
       >
         <ArrowDown className="size-3.5 animate-bounce" /> Scroll
@@ -129,18 +112,29 @@ function Portrait() {
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-950/60 to-transparent" />
         </figure>
 
-        {/* Floating credential cards */}
-        <div className="absolute -bottom-7 -left-4 flex max-w-[250px] animate-float items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/85 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-10">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-500/15 text-teal-300 ring-1 ring-teal-400/30">
-            <Award className="size-5" />
-          </span>
-          <span className="text-xs leading-snug text-white/80">
-            <strong className="block text-[0.82rem] font-semibold text-white">Overall Best Graduating Student</strong>
-            Crawford University · 2025
-          </span>
+        {/* Periodic-table style tile: the chemist's signature */}
+        <div
+          aria-hidden
+          className="absolute -right-3 -top-5 grid w-[84px] rounded-xl border border-white/20 bg-violet-800/90 px-2.5 pb-2 pt-1.5 text-white shadow-xl backdrop-blur-md sm:-right-8"
+        >
+          <span className="font-mono text-[0.6rem] text-lavender-200">01</span>
+          <span className="text-center font-display text-[2.1rem] font-medium leading-none">Aa</span>
+          <span className="mt-1 text-center font-mono text-[0.52rem] uppercase tracking-[0.14em] text-teal-200">Chemist</span>
         </div>
-        <div className="absolute -right-3 top-8 rounded-xl border border-white/15 bg-violet-800/85 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-lavender-200 shadow-xl backdrop-blur-md sm:-right-8">
-          MSc · in progress
+
+        {/* From lab bench to live apps */}
+        <div className="absolute -bottom-6 -left-4 flex animate-float items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/85 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-10">
+          <span className="grid size-9 place-items-center rounded-xl bg-teal-500/15 text-teal-300 ring-1 ring-teal-400/30">
+            <FlaskConical className="size-[18px]" />
+          </span>
+          <span aria-hidden className="h-px w-5 bg-gradient-to-r from-teal-400 to-lavender-300" />
+          <span className="grid size-9 place-items-center rounded-xl bg-lavender-300/15 text-lavender-200 ring-1 ring-lavender-300/30">
+            <MonitorSmartphone className="size-[18px]" />
+          </span>
+          <span className="text-[0.78rem] leading-snug text-white/80">
+            <strong className="block font-semibold text-white">From lab bench</strong>
+            to live apps
+          </span>
         </div>
       </div>
 
