@@ -67,7 +67,7 @@ export const about = {
     { label: "Currently", value: "MSc Industrial Chemistry, Bells University of Technology" },
     { label: "Role", value: "Assistant Lecturer, OGITECH (since Nov 2023)" },
     { label: "Based in", value: "Lagos, Nigeria" },
-    { label: "Membership", value: "Chemical Society of Nigeria (since April 2026)" },
+    { label: "Memberships", value: "Society of Petroleum Engineers (SPE), Lagos Section (since Dec 2026)\nChemical Society of Nigeria (since Apr 2026)" },
   ],
 };
 

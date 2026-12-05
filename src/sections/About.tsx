@@ -21,7 +21,11 @@ export default function About() {
               {about.facts.map((f) => (
                 <div key={f.label} className="bg-white p-5">
                   <dt className="eyebrow text-[0.62rem] text-teal-700">{f.label}</dt>
-                  <dd className="mt-2 text-sm font-medium leading-snug text-navy-900">{f.value}</dd>
+                  <dd className="mt-2 space-y-2 text-sm font-medium leading-snug text-navy-900">
+                    {f.value.split("\n").map((line) => (
+                      <span key={line} className="block">{line}</span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
