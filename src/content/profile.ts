@@ -9,10 +9,10 @@ export const profile = {
   givenNames: "Aminat Aderonke",
   firstName: "Aminat",
 
-  headline: ["Industrial Chemist", "Energy & Renewables", "Digitalisation & Data Analytics"],
+  headline: ["Industrial Chemist", "Energy: Oil, Gas & Renewables", "Digitalisation & Data Analytics"],
 
   intro:
-    "Bridging science, data and digital tools to find practical answers for industry and the energy transition, from oil and gas to solar.",
+    "Bridging science, data and digital tools to solve practical problems across the energy sector: oil and gas, power and renewables.",
 
   availability: "Open to opportunities where I can contribute and grow",
   location: "Lagos, Nigeria",
@@ -61,7 +61,7 @@ export const about = {
     "A First-Class graduate and the Overall Best Graduating Student of Crawford University. I teach chemistry, publish research and build practical digital tools. My research spans environmental analysis, green nanomaterials and, for my MSc, green corrosion inhibitors for mild steel.",
   ],
   why: [
-    "Every industrial process leaves a trail of measurements. I became curious about what happens to them next: how they are checked, organised and used to make decisions. So I am adding Python, SQL and app development to my chemistry, and using them on problems I understand as a chemist. I am especially drawn to renewable energy and the energy transition.",
+    "Every industrial process leaves a trail of measurements. I became curious about what happens to them next: how they are checked, organised and used to make decisions. So I am adding Python, SQL and app development to my chemistry, and using them on problems I understand as a chemist. I am interested in the whole energy sector: oil and gas, power and renewables.",
   ],
   facts: [
     { label: "Currently", value: "MSc Industrial Chemistry, Bells University of Technology" },

@@ -98,7 +98,7 @@ export const contributions = [
     evidence: "Published AAS research · FluidIQ",
   },
   {
-    title: "Energy & Renewables Analysis",
+    title: "Energy Data Analysis",
     text: "Turning energy data into clear answers, from turbine emissions to rooftop solar output.",
     evidence: "SolarIQ · TurbineIQ",
   },
@@ -136,7 +136,7 @@ export const softSkills = [
 
 export const contributionRoles = [
   "Energy and oil & gas operations",
-  "Renewable energy and the energy transition",
+  "Power and renewable energy",
   "Laboratory and quality assurance",
   "Technical and production support",
   "Data management and reporting",
